@@ -1,0 +1,74 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl
+
+# Assessment runtime state & grading skill output reports (never commit student state, keys, or reports)
+.assessment_state.json
+**/.assessment_state.json
+assessment_report*.md
+**/assessment_report*.md
+assessment_report_goal-*.md
+**/assessment_report_goal-*.md
+assessment_report_goal-1-environment-setup.md
+assessment_report_goal-2-wiz-resources.md
+assessment_report_goal-3-target-repo-remediation.md
+grading_report*.md
+**/grading_report*.md
+
+# Local OS files (macOS, Windows, Linux)
+.DS_Store
+**/.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# Editors, Logs, Env & Temporary Artifacts
+.idea/
+.vscode/
+*.swp
+*.swo
+*.swn
+.env
+.env.*
+!.env.example
+artifacts/
+scratch/
+/tmp/
+tmp/
+*.tmp
+*.bak
+*.log
+
+# Local instructor / teardown reference notes
+*_teardown_reference.md

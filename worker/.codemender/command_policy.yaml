@@ -1,0 +1,21 @@
+# ==============================================================================
+# CodeMender Command Policy (Allowed CLI Execution Commands)
+# ==============================================================================
+allowed_commands:
+  - "curl"
+  - "wget"
+  - "cm"
+  - "git"
+  - "gh"
+  - "npm"
+  - "pytest"
+  - "python3"
+  - "node"
+  - "make"
+  - "go"
+  - "java"
+  - "javac"
+  - "mvn"
+  - "apt-get"
+  - "apt"
+  - "dpkg"
