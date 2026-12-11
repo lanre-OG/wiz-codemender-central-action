@@ -933,7 +933,9 @@ else
       exit 1
     fi
     log_success "Reusing existing bucket 'gs://${ARTIFACTS_BUCKET}' (location: ${BUCKET_LOCATION})."
-    if [[ -n "${BUCKET_LOCATION}" ]] && [[ "${BUCKET_LOCATION,,}" != "${REGION,,}" ]]; then
+    BUCKET_LOC_LOWER=$(echo "${BUCKET_LOCATION}" | tr '[:upper:]' '[:lower:]')
+    REGION_LOWER=$(echo "${REGION}" | tr '[:upper:]' '[:lower:]')
+    if [[ -n "${BUCKET_LOCATION}" ]] && [[ "${BUCKET_LOC_LOWER}" != "${REGION_LOWER}" ]]; then
       log_warn "Bucket location '${BUCKET_LOCATION}' differs from region '${REGION}' (Terraform expects ${REGION}); bucket location cannot be changed in place."
     fi
   elif echo "${BUCKET_DESCRIBE_OUT}" | grep -qiE '403|forbidden|permission|does not have storage\.buckets\.get'; then
