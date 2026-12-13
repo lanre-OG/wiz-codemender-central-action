@@ -25,8 +25,8 @@ jobs:
         uses: google-github-actions/auth@v3
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
-          workload_identity_provider: ${{ secrets.GCP_SA_KEY == '' && secrets.WIF_PROVIDER || '' }}
-          service_account: ${{ secrets.GCP_SA_KEY == '' && secrets.WIF_SERVICE_ACCOUNT || '' }}
+          workload_identity_provider: ${{ secrets.GCP_SA_KEY == '' && (vars.WIF_PROVIDER || secrets.WIF_PROVIDER) || '' }}
+          service_account: ${{ secrets.GCP_SA_KEY == '' && (vars.WIF_SERVICE_ACCOUNT || secrets.WIF_SERVICE_ACCOUNT) || '' }}
 
       - name: Set up Cloud SDK
         uses: google-github-actions/setup-gcloud@v3
